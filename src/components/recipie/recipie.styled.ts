@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { StyledComponent } from '../../models';
-import { Color } from '../../enums';
+import { Breakpoint, Color } from '../../enums';
 import Markdown from 'markdown-to-jsx';
 
 export const Container: StyledComponent<'div'> = styled.div`
@@ -11,10 +11,19 @@ export const Container: StyledComponent<'div'> = styled.div`
   border: 1px solid ${Color.Gray};
   border-radius: 6px;
   cursor: pointer;
+
+  @media ${Breakpoint.Mobile} {
+    flex-direction: column;
+    max-height: unset;
+  }
 `;
 
 export const ImgContainer: StyledComponent<'div'> = styled.div`
   width: 50%;
+
+  @media ${Breakpoint.Mobile} {
+    width: 100%;
+  }
 `;
 
 export const Divider: StyledComponent<'img'> = styled.img`
@@ -37,6 +46,10 @@ export const Content: StyledComponent<'div'> = styled.div`
   flex-direction: column;
   align-items: center;
   padding: 30px;
+
+  @media ${Breakpoint.Mobile} {
+    width: 100%;
+  }
 `;
 
 export const Title: StyledComponent<'div'> = styled.div`
